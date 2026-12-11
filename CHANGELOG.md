@@ -1,3 +1,14 @@
+0.11.0.0 (vendored)
+-------------------
+
+- Import non-blocking libpq calls `unsafe`: result and connection-status
+  accessors (`PQgetvalue`, `PQgetisnull`, `PQgetlength`, `PQntuples`,
+  `PQftype`, …), error-message getters and the escape/unescape functions.
+  These never wait on the network, so the safe-call overhead (releasing and
+  reacquiring the capability) was pure cost on every field read. Calls that
+  do I/O or may block (connect, exec, send, consume, flush, finish, clear,
+  notifies) stay safe.
+
 0.11
 ----
 

@@ -62,10 +62,10 @@ foreign import capi        "hs-libpq.h PQconnectionNeedsPassword"
 foreign import capi        "hs-libpq.h PQconnectionUsedPassword"
     c_PQconnectionUsedPassword :: Ptr PGconn -> IO CInt
 
-foreign import capi        "hs-libpq.h PQstatus"
+foreign import capi unsafe "hs-libpq.h PQstatus"
     c_PQstatus :: Ptr PGconn -> IO CInt
 
-foreign import capi        "hs-libpq.h PQtransactionStatus"
+foreign import capi unsafe "hs-libpq.h PQtransactionStatus"
     c_PQtransactionStatus :: Ptr PGconn -> IO CInt
 
 -- TODO: GHC #22043
@@ -81,10 +81,10 @@ foreign import capi        "hs-libpq.h PQserverVersion"
 foreign import capi        "hs-libpq.h PQlibVersion"
     c_PQlibVersion :: IO CInt
 
-foreign import capi        "hs-libpq.h PQsocket"
+foreign import capi unsafe "hs-libpq.h PQsocket"
     c_PQsocket :: Ptr PGconn -> IO CInt
 
-foreign import capi        "hs-libpq.h PQerrorMessage"
+foreign import capi unsafe "hs-libpq.h PQerrorMessage"
     c_PQerrorMessage :: Ptr PGconn -> IO CString
 
 foreign import capi        "hs-libpq.h PQfinish"
@@ -165,13 +165,13 @@ foreign import capi        "hs-libpq.h PQnotifies"
 foreign import capi        "hs-libpq.h PQconsumeInput"
     c_PQconsumeInput :: Ptr PGconn -> IO CInt
 
-foreign import capi        "hs-libpq.h PQisBusy"
+foreign import capi unsafe "hs-libpq.h PQisBusy"
     c_PQisBusy :: Ptr PGconn -> IO CInt
 
 foreign import capi        "hs-libpq.h PQsetnonblocking"
     c_PQsetnonblocking :: Ptr PGconn -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQisnonblocking"
+foreign import capi unsafe "hs-libpq.h PQisnonblocking"
     c_PQisnonblocking :: Ptr PGconn -> IO CInt
 
 foreign import capi        "hs-libpq.h PQsetSingleRowMode"
@@ -207,70 +207,70 @@ foreign import capi        "hs-libpq.h PQdescribePortal"
 foreign import capi        "hs-libpq.h &PQclear"
     p_PQclear :: FunPtr (Ptr PGresult -> IO ())
 
-foreign import capi        "hs-libpq.h PQresultStatus"
+foreign import capi unsafe "hs-libpq.h PQresultStatus"
     c_PQresultStatus :: Ptr PGresult -> IO CInt
 
-foreign import capi        "hs-libpq.h PQresStatus"
+foreign import capi unsafe "hs-libpq.h PQresStatus"
     c_PQresStatus :: CInt -> IO CString
 
-foreign import capi        "hs-libpq.h PQresultErrorMessage"
+foreign import capi unsafe "hs-libpq.h PQresultErrorMessage"
     c_PQresultErrorMessage :: Ptr PGresult -> IO CString
 
-foreign import capi        "hs-libpq.h PQresultErrorField"
+foreign import capi unsafe "hs-libpq.h PQresultErrorField"
     c_PQresultErrorField :: Ptr PGresult -> CInt -> IO CString
 
-foreign import capi        "hs-libpq.h PQntuples"
+foreign import capi unsafe "hs-libpq.h PQntuples"
     c_PQntuples :: Ptr PGresult -> CInt
 
-foreign import capi        "hs-libpq.h PQnfields"
+foreign import capi unsafe "hs-libpq.h PQnfields"
     c_PQnfields :: Ptr PGresult -> CInt
 
-foreign import capi        "hs-libpq.h PQfname"
+foreign import capi unsafe "hs-libpq.h PQfname"
     c_PQfname :: Ptr PGresult -> CInt -> IO CString
 
-foreign import capi        "hs-libpq.h PQfnumber"
+foreign import capi unsafe "hs-libpq.h PQfnumber"
     c_PQfnumber :: Ptr PGresult -> CString -> IO CInt
 
-foreign import capi        "hs-libpq.h PQftable"
+foreign import capi unsafe "hs-libpq.h PQftable"
     c_PQftable :: Ptr PGresult -> CInt -> IO Oid
 
-foreign import capi        "hs-libpq.h PQftablecol"
+foreign import capi unsafe "hs-libpq.h PQftablecol"
     c_PQftablecol :: Ptr PGresult -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQfformat"
+foreign import capi unsafe "hs-libpq.h PQfformat"
     c_PQfformat :: Ptr PGresult -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQftype"
+foreign import capi unsafe "hs-libpq.h PQftype"
     c_PQftype :: Ptr PGresult -> CInt -> IO Oid
 
-foreign import capi        "hs-libpq.h PQfmod"
+foreign import capi unsafe "hs-libpq.h PQfmod"
     c_PQfmod :: Ptr PGresult -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQfsize"
+foreign import capi unsafe "hs-libpq.h PQfsize"
     c_PQfsize :: Ptr PGresult -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQgetvalue"
+foreign import capi unsafe "hs-libpq.h PQgetvalue"
     c_PQgetvalue :: Ptr PGresult -> CInt -> CInt -> IO CString
 
-foreign import capi        "hs-libpq.h PQgetisnull"
+foreign import capi unsafe "hs-libpq.h PQgetisnull"
     c_PQgetisnull :: Ptr PGresult -> CInt -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQgetlength"
+foreign import capi unsafe "hs-libpq.h PQgetlength"
     c_PQgetlength :: Ptr PGresult -> CInt -> CInt -> IO CInt
 
-foreign import capi        "hs-libpq.h PQnparams"
+foreign import capi unsafe "hs-libpq.h PQnparams"
     c_PQnparams :: Ptr PGresult -> IO CInt
 
-foreign import capi        "hs-libpq.h PQparamtype"
+foreign import capi unsafe "hs-libpq.h PQparamtype"
     c_PQparamtype :: Ptr PGresult -> CInt -> IO Oid
 
-foreign import capi        "hs-libpq.h PQcmdStatus"
+foreign import capi unsafe "hs-libpq.h PQcmdStatus"
     c_PQcmdStatus :: Ptr PGresult -> IO CString
 
-foreign import capi        "hs-libpq.h PQcmdTuples"
+foreign import capi unsafe "hs-libpq.h PQcmdTuples"
     c_PQcmdTuples :: Ptr PGresult -> IO CString
 
-foreign import capi        "hs-libpq.h PQescapeStringConn"
+foreign import capi unsafe "hs-libpq.h PQescapeStringConn"
     c_PQescapeStringConn :: Ptr PGconn
                          -> Ptr Word8 -- Actually (CString)
                          -> CString
@@ -278,19 +278,19 @@ foreign import capi        "hs-libpq.h PQescapeStringConn"
                          -> Ptr CInt
                          -> IO CSize
 
-foreign import capi        "hs-libpq.h PQescapeByteaConn"
+foreign import capi unsafe "hs-libpq.h PQescapeByteaConn"
     c_PQescapeByteaConn :: Ptr PGconn
                         -> CString -- Actually (Ptr CUChar)
                         -> CSize
                         -> Ptr CSize
                         -> IO (Ptr Word8) -- Actually (IO (Ptr CUChar))
 
-foreign import capi        "hs-libpq.h PQunescapeBytea"
+foreign import capi unsafe "hs-libpq.h PQunescapeBytea"
     c_PQunescapeBytea :: CString -- Actually (Ptr CUChar)
                       -> Ptr CSize
                       -> IO (Ptr Word8) -- Actually (IO (Ptr CUChar))
 
-foreign import capi        "hs-libpq.h PQescapeIdentifier"
+foreign import capi unsafe "hs-libpq.h PQescapeIdentifier"
     c_PQescapeIdentifier :: Ptr PGconn
                          -> CString
                          -> CSize
